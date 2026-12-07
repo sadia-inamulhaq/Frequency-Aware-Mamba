@@ -1,0 +1,20 @@
+# A faithful real-diagonal S6 forecaster. This is the control condition for the
+# central claim: identical harness, identical budget, only the pole algebra and
+# the decomposition differ from FAMamba.
+model:
+  name: vanilla_mamba
+  d_model: 64
+  n_layers: 2
+  # Eight real modes per layer, sixteen in total, against FAMamba's six complex
+  # modes spread over three branches. The control is deliberately given the
+  # larger state so that any gap cannot be attributed to capacity.
+  d_state: 8
+  d_conv: 4
+  expand: 1
+  dropout: 0.1
+  head_dim: 32
+  chunk_size: 8
+  grad_checkpoint: false
+
+loss:
+  spectral_weight: 0.0

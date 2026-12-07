@@ -1,0 +1,12 @@
+model:
+  name: autoformer
+  d_model: 128
+  n_layers: 2
+  n_heads: 8
+  d_ff: 256
+  dropout: 0.1
+  moving_avg: 25
+  factor: 3                # top-k autocorrelation delays, c * log(L)
+
+loss:
+  spectral_weight: 0.0

@@ -1,0 +1,15 @@
+data:
+  name: ETTm1
+  file: ETT-small/ETTm1.csv
+  loader: ett_minute        # fixed 12/4/4-month boundaries at 15 min -> 6:2:2
+  n_vars: 7
+  freq_hours: 0.25          # one sample per 15 minutes
+  # Dominant cycles in samples: 96 (daily), 672 (weekly).
+  known_periods: [96, 672]
+
+train:
+  batch_size: 32
+  lr: 0.0005
+
+model:
+  channel_mixing: true

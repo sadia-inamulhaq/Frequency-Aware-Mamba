@@ -1,0 +1,19 @@
+data:
+  name: ETTh1
+  file: ETT-small/ETTh1.csv
+  loader: ett_hour          # fixed 12/4/4-month boundaries -> 6:2:2
+  n_vars: 7
+  freq_hours: 1.0           # one sample per hour
+  # Dominant cycles in samples: 24 (daily), 168 (weekly).
+  known_periods: [24, 168]
+
+train:
+  batch_size: 32
+  lr: 0.0005
+
+model:
+  # All variables are embedded jointly at each time step, so the scan axis stays
+  # time and the pole frequencies keep their meaning in cycles/sample. Channel
+  # independence would multiply the effective batch by n_vars; the cost of that
+  # choice is measured in the tokenisation ablation.
+  channel_mixing: true

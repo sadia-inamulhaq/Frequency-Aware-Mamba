@@ -1,0 +1,48 @@
+model:
+  name: famamba
+  d_model: 64
+  # One block per branch. With a trend branch plus two seasonal branches the
+  # model already runs three selective blocks per forward pass, so stacking two
+  # each doubles cost for little gain on a narrowband component.
+  n_layers: 1
+  # Complex modes per band branch (2*d_state real dimensions). This is small on
+  # purpose and follows from the design rather than from a compute compromise: a
+  # branch only has to cover one narrow frequency band, so a two-resonator bank
+  # suffices where an undecomposed model needs a wide mode ladder to span the
+  # whole spectrum. The real-pole control is given four times as many modes so
+  # that the comparison cannot be read as starving the baseline.
+  d_state: 2
+  d_conv: 4                # local causal convolution width inside each block
+  expand: 1                # Mamba block expansion factor
+  dropout: 0.1
+  n_bands: 2               # seasonal bands; the DC/trend band is extra
+  head_dim: 32
+  channel_mixing: true     # variables embedded jointly; ablated in run_ablations
+  bidirectional: false
+  # Scan block length. Smaller blocks run fewer doubling rounds on smaller
+  # tensors, so this is both faster and leaner than an unchunked scan.
+  chunk_size: 8
+  grad_checkpoint: false   # unnecessary once variables are embedded jointly
+
+  # Learnable Spectral Decomposition
+  lsd:
+    enabled: true
+    mode: learnable        # learnable | moving_avg | topk_fft  (ablation axis)
+    init_from_periodogram: true
+    learn_centers: true
+    learn_widths: true
+    min_width: 0.01        # in normalised frequency, keeps masks from collapsing
+
+  # Band-Resonant Selective SSM
+  brs6:
+    complex_poles: true    # false reproduces Mamba's real diagonal A
+    decouple_delta: true   # false reverts to the standard entangled Omega = Delta*omega
+    lock_resonance: true   # tie each branch's pole angle to its band centre
+    learn_omega: true
+    dt_min: 0.001
+    dt_max: 0.1
+
+loss:
+  spectral_weight: 0.1     # lambda on the spectral-consistency term
+  spectral_norm: l1
+  energy_weighted_bands: true

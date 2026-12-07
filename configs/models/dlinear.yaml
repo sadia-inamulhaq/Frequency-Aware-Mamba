@@ -1,0 +1,7 @@
+model:
+  name: dlinear
+  moving_avg: 25           # decomposition kernel from Zeng et al. (2023)
+  individual: false
+
+loss:
+  spectral_weight: 0.0

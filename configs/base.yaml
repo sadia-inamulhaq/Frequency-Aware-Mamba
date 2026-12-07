@@ -1,0 +1,43 @@
+# Defaults shared by every run. Dataset and model files override these, and
+# command-line --set key=value pairs override everything.
+
+data:
+  root: ./dataset          # where download.py places the CSVs
+  seq_len: 96              # lookback L, the Look-Back-96 protocol
+  pred_len: 96             # horizon H, overridden per run
+  features: M              # multivariate -> multivariate
+  scale: true              # z-score, statistics fitted on the train split only
+
+train:
+  epochs: 30
+  patience: 5              # early stopping on validation MSE
+  batch_size: 32
+  # Optimiser steps per epoch. `null` means one full pass over the training
+  # split. A finite cap turns an epoch into a fixed-size sample of the split,
+  # which is how the reduced-compute protocol is enforced; because every model
+  # shares the cap, the comparison between them is unaffected. Whatever value
+  # is used is recorded in each run's result JSON.
+  max_batches: null
+  lr: 0.0005
+  weight_decay: 0.0
+  lr_schedule: cosine      # one of: none, cosine, step
+  grad_clip: 5.0
+  num_workers: 0           # Kaggle and Windows are both happier at 0
+  amp: false               # fp32 everywhere, so CPU and GPU results match
+  seed: 2021
+
+eval:
+  # Frequency bands used by the Per-Band Spectral Error diagnostic, expressed as
+  # fractions of the Nyquist frequency.
+  pbse_bands: [[0.0, 0.1], [0.1, 0.3], [0.3, 0.6], [0.6, 1.0]]
+  pbse_band_names: [trend, low, mid, high]
+  # Cap on the per-epoch validation pass used for early stopping. Reported test
+  # metrics always cover the full split; this only bounds the model-selection
+  # signal. `null` evaluates the whole validation split every epoch.
+  val_max_batches: null
+
+log:
+  results_dir: ./results/runs
+  checkpoint_dir: ./checkpoints
+  save_checkpoint: false   # predictions and metrics are what we need, not weights
+  verbose: true

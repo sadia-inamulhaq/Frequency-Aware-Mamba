@@ -1,0 +1,12 @@
+model:
+  name: patchtst
+  d_model: 128
+  n_layers: 3
+  n_heads: 8
+  d_ff: 256
+  dropout: 0.1
+  patch_len: 16
+  stride: 8
+
+loss:
+  spectral_weight: 0.0

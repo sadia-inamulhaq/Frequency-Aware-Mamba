@@ -1,0 +1,14 @@
+data:
+  name: Electricity
+  file: electricity/electricity.csv
+  loader: custom            # 7:1:2 chronological split
+  n_vars: 321
+  freq_hours: 1.0           # one sample per hour
+  known_periods: [24, 168]
+
+train:
+  batch_size: 32
+  lr: 0.0005
+
+model:
+  channel_mixing: true

@@ -1,0 +1,15 @@
+data:
+  name: Weather
+  file: weather/weather.csv
+  loader: custom            # 7:1:2 chronological split
+  n_vars: 21
+  freq_hours: 0.16666667    # one sample per 10 minutes
+  # Dominant cycle in samples: 144 (daily).
+  known_periods: [144, 1008]
+
+train:
+  batch_size: 32
+  lr: 0.0005
+
+model:
+  channel_mixing: true
