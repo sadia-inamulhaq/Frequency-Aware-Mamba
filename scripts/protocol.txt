@@ -1,0 +1,58 @@
+# Reduced-compute protocol used for the executed experiments.
+#
+# Every run reported in the paper was produced on one NVIDIA Tesla T4 (a Kaggle
+# batch GPU session) by kaggle/run_famamba.py. Three limits are applied --
+# identically to every model, so between-model comparisons are unaffected:
+#
+#   train.epochs=15           maximum epochs
+#   train.patience=4          early stopping on validation MSE
+#   train.max_batches=150     optimiser steps per epoch (an epoch is a
+#                             fixed-size sample of the training split)
+#   eval.val_max_batches=120  cap on the per-epoch validation pass, which is a
+#                             model-selection signal only. Batches are taken at
+#                             a stride, so the sample spans the whole split
+#                             rather than its first few weeks.
+#
+# Test metrics are always computed over the complete test split, never capped.
+# Every limit above is recorded in each run's result JSON.
+#
+# The step cap matters more than it looks. At an earlier setting of 30 steps per
+# epoch, no sequence model had converged and the ranking was an artefact of
+# which model happened to make fast early progress. At 150 steps the baselines
+# reach, and then pass, their best validation epoch, so early stopping is
+# selecting a converged model rather than truncating one.
+#
+# Pass these flags to reproduce the committed results:
+#
+#   --set train.epochs=15 --set train.patience=4 \
+#   --set train.max_batches=150 --set eval.val_max_batches=120
+#
+# The ablations use a smaller budget again:
+#
+#   --datasets etth1 --horizons 96 \
+#   --set train.epochs=12 --set train.patience=3 \
+#   --set train.max_batches=60 --set eval.val_max_batches=60
+#
+# Every variant is trained under that budget, including the complete model,
+# which is run as the `full` variant rather than borrowed from the main table.
+# Each ablation row is therefore compared only against a reference trained
+# identically, and no ablation number is comparable with the main table.
+#
+# One machine, deliberately. results/runs_cpu/ holds an earlier sweep of the
+# same configurations on a four-core CPU (Intel i7-6820HQ). Re-running identical
+# configurations -- same seed, same data, same budget -- on the two machines
+# moved test MSE on the worst cell by more than the differences this paper
+# reports between models: floating-point reduction order differs between the
+# backends and compounds over fifteen epochs into distinct trajectories. The
+# CPU sweep is kept only as the evidence for that, and no reported table mixes
+# the two. For the current number, which moves as either sweep grows:
+#
+#   python -m scripts.compare_hardware results/runs_cpu
+#
+# Threading, for the CPU archive only. Those runs used OMP_NUM_THREADS=1, one
+# process per physical core. These models are small -- the complete FAMamba is
+# 55k parameters -- so intra-op parallelism wins nothing and the threads only
+# contend.
+#
+# Drop all four flags to run the standard full protocol (30 epochs, patience 5,
+# complete passes). That is the evaluation this paper does not yet have.
