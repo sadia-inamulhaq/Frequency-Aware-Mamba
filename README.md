@@ -7,7 +7,7 @@ Why there is no mamba-ssm dependency
 The selective scan is implemented from scratch in pure PyTorch as a log-depth Blelloch associative scan (src/layers/scan.py). There is no custom CUDA kernel, no Triton, and no causal-conv1d. Every result in the paper is reproducible on a CPU-only machine, just more slowly.
 
 Install
-git clone https://github.com/Muzammal-Bilal/famamba.git
+git clone https://github.com/sadia-inamulhaq/Frequency-Aware-Mamba.git
 cd famamba
 pip install -r requirements.txt
 python -m src.data.download --all        # ~350 MB into ./dataset
