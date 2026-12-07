@@ -1,0 +1,24 @@
+# FAMamba requirements.
+#
+# Deliberately minimal: there is NO dependency on `mamba-ssm`, `causal-conv1d`,
+# Triton or any custom CUDA extension. The selective scan is implemented in pure
+# PyTorch (src/layers/scan.py), so every experiment in this repository runs
+# unchanged on CPU and on GPU.
+#
+# Lower bounds are the versions the code was developed against; upper bounds are
+# omitted so the file also resolves cleanly inside the Kaggle Python image.
+
+torch>=2.0
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+scikit-learn>=1.3
+matplotlib>=3.7
+PyYAML>=6.0
+tqdm>=4.65
+
+# Dataset retrieval from the thuml/Time-Series-Library Hugging Face mirror.
+huggingface_hub>=0.20
+
+# Test suite only.
+pytest>=7.0
