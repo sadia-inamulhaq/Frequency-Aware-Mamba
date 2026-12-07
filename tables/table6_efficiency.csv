@@ -1,0 +1,7 @@
+Model,Parameters,Inference (ms/batch),Training step (ms),Peak memory (MB)
+DLinear,"18,638",0.7,2.5,19.5
+Autoformer,"466,332",10.9,30.3,260.9
+PatchTST,"548,718",2.7,10.9,112.3
+iTransformer,"289,774",1.1,6.0,29.7
+Mamba (real poles),"42,101",11.2,33.2,211.6
+FAMamba (ours),"55,170",39.0,143.9,170.4
